@@ -1,4 +1,4 @@
-import { test, expect } from "../../fixtures/BaseFixture.js";
+import{test, expect} from "../../Fixture/loginFixture.js";
 import { EXPECTED_PRODCUT_COUNT, TITLES, SORT_OPTIONS } from "../../utils/Constants/Constant.js";
 import env from "../../config/Environments/env.config.js";
 
