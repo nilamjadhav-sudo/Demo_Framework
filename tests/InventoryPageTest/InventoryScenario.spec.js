@@ -1,10 +1,10 @@
-import { test, expect } from "../../fixtures/loginFixture.js";
+import{test, expect} from "../../Fixture/loginFixture.js";
 import { EXPECTED_PRODCUT_COUNT, TITLES, SORT_OPTIONS } from "../../utils/Constants/Constant.js";
 import env from "../../config/Environments/env.config.js";
 
 test("inventory page lists products and sorts by price", async ({ loginPage, inventoryPage }) => {
     await loginPage.open();
-    console.log("New Conflict created shrutika");
+    console.log("InventoryPage conflict123");
     await loginPage.login(env.users.standard, env.password);
     await expect(inventoryPage.PageTitle).toHaveText(TITLES.PRODUCTS);
     await expect(inventoryPage.inventoryItem).toHaveCount(EXPECTED_PRODCUT_COUNT);
