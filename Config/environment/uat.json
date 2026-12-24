@@ -1,0 +1,11 @@
+{
+  "name": "uat",
+  "baseUrl": "https://www.saucedemo.com/",
+  "credentials": {
+    "username": {
+      "standard": "standard_user",
+      "locked": "locked_out_user"
+    },
+    "password": "secret_sauce"
+  }
+}

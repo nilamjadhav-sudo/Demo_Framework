@@ -1,0 +1,23 @@
+{
+  "name": "demoframework",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {},
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nilamjadhav-sudo/Demo_Framework.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/nilamjadhav-sudo/Demo_Framework/issues"
+  },
+  "homepage": "https://github.com/nilamjadhav-sudo/Demo_Framework#readme",
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12"
+  }
+}

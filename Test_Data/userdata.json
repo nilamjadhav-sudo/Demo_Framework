@@ -1,0 +1,30 @@
+{
+  "standard": {
+    "username": "standard_user",
+    "password": "secret_sauce",
+    "canLogin": true
+  },
+  "lockedOut": {
+    "username": "locked_out_user",
+    "password": "secret_sauce",
+    "canLogin": false,
+    "expectedmessage": "Epic sadface: Sorry, this user has been locked out."
+  },
+  "problem": {
+    "username": "problem_user",
+    "password": "secret_sauce",
+    "canLogin": true
+  },
+  "emptyusername": {
+    "username": "",
+    "password": "secret_sauce",
+    "canLogin": false,
+    "expectedmessage": "Epic sadface: Username is required"
+  },
+  "invaliduser": {
+    "username": "invali_user",
+    "password": "secret_sauce",
+    "canLogin": false,
+    "expectedmessage": "Epic sadface: Username and password do not match any user in this service"
+  }
+}
