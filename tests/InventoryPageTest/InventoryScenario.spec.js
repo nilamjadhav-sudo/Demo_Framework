@@ -4,7 +4,7 @@ import env from "../../config/Environments/env.config.js";
 
 test("inventory page lists products and sorts by price", async ({ loginPage, inventoryPage }) => {
     await loginPage.open();
-    console.log("InventoryPage conflict");
+   
     console.log("cart page conflict4 ");
     await loginPage.login(env.users.standard, env.password);
     await expect(inventoryPage.PageTitle).toHaveText(TITLES.PRODUCTS);
