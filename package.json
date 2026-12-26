@@ -22,6 +22,7 @@
   "homepage": "https://github.com/nilamjadhav-sudo/Demo_Framework#readme",
   "devDependencies": {
     "@playwright/test": "^1.66.1",
-    "@types/node": "^26.6.12"
+    "@types/node": "^26.6.12",
+    "allure-playwright": "^3.16.0"
   }
 }
