@@ -43,6 +43,18 @@ export const test = base.extend({
   cartPage: async ({ page }, use) => {
     await use(new (CartPage)(page));
   },
+  
+});
+ 
+test.afterEach(async ({ page }, testInfo) => {
+  if (testInfo.status !== testInfo.expectedStatus) {
+    // i.e. the test failed
+    const screenshot = await page.screenshot({ fullPage: true });
+    await testInfo.attach("failure-screenshot", {
+      body: screenshot,
+      contentType: "image/png",
+    });
+  }
 });
 
 export { expect };
