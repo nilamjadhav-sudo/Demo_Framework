@@ -41,8 +41,8 @@ async removeProduct(ProductName) {
     logger.info(`Removed product from cart: ${productName}`);
   }
 async getproductCount(){
-    const count=this.inventoryItem.count();
-    return count;
+    await this.inventoryItem.first().waitFor({ state: "visible" });
+    return await this.inventoryItem.count();
 }
 
 //for slugifying the productname ex #add-to-cart-sauce-labs-backpack //like with dash 
