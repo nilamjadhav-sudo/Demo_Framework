@@ -1,4 +1,4 @@
-import BasePage from "./BasePage.js";
+import { BasePage } from "./BasePage.js";
 import { ROUTES } from "../utils/constants/constants.js";
 import { slugify, parsePrice } from "../utils/strings/stringUtils.js";
 import { logger } from "../utils/logging/logger.js";
@@ -47,6 +47,10 @@ class CartPage extends BasePage {
     return this.getAllTexts(this.cartItemNames);
   }
 
+  async getProductsName() {
+    return this.getCartItemNames();
+  }
+
   /** All product prices in the cart as numbers. */
   async getCartItemPrices() {
     const priceStrings = await this.getAllTexts(this.cartItemPrices);
@@ -87,3 +91,4 @@ class CartPage extends BasePage {
 }
 
 export default CartPage;
+export { CartPage };

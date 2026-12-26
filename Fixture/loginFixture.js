@@ -1,39 +1,47 @@
 import { test as base, expect } from "@playwright/test";
-import LoginPage from "../Pages/LoginPage.js";
-import { InventoryPage } from "../Pages/InventoryPage.js";
-import { CartPage } from "../Pages/CartPage.js";
-import { Checkoutpage } from "../Pages/Checkoutpage.js";
-import { CheckoutOverviewPage } from "../Pages/CheckoutOverviewPage.js";
-import env from "../config/Environments/env.config.js";
-export const test= base.extend({
-    loginPage: async ({page},use)=>{
-        const loginpage=new LoginPage(page);
-        await use(loginpage);
-       },
-       inventoryPage:async({page},use)=>{
-         const inventoryPage=new InventoryPage(page);
-         await use(inventoryPage);
-       },
-       CartPage:async({page},use)=>{
-        const cartPage = new CartPage(page);
-        await use(cartPage);
-       },
-       // Checkout Page Fixture
-       Checkoutpage:async({page},use)=>{
-         const checkoutPage = new Checkoutpage(page);
-        await use(checkoutPage);
-       },
-     // Checkout Overview Fixture
-      checkoutOverviewPage: async ({ page }, use) => {
-        const checkoutOverviewPage = new CheckoutOverviewPage(page);
-        await use(checkoutOverviewPage);
-    },
-     loggedInPage: async ({ page }, use) => {
-    const loginPage = new LoginPage(page);
-    await loginPage.open();
-    await loginPage.login(env.users.standard, env.password);
-    await page.waitForURL(/inventory/);
+import { env } from "../Config/env.config.js";
+import { InventoryPage } from "../pages/InventoryPage.js";
+import CartPage from "../pages/CartPage.js";
+
+class LoginPage {
+  constructor(page) {
+    this.page = page;
+  }
+
+  async open() {
+    await this.page.goto(env.baseUrl);
+  }
+
+  async login(username, password) {
+    await this.page.locator('[data-test="username"]').fill(username);
+    await this.page.locator('[data-test="password"]').fill(password);
+    await this.page.locator('[data-test="login-button"]').click();
+  }
+}
+
+export const test = base.extend({
+  loginPage: async ({ page }, use) => {
+    await use(new LoginPage(page));
+  },
+
+  loggedInPage: async ({ page }, use) => {
+    const login = new LoginPage(page);
+    await login.open();
+    await login.login(env.username.standard, env.password);
+    await expect(page).toHaveURL(/inventory\.html$/);
     await use(page);
+  },
+
+  inventoryPage: async ({ page }, use) => {
+    await use(new InventoryPage(page));
+  },
+
+  CartPage: async ({ page }, use) => {
+    await use(new (CartPage)(page));
+  },
+
+  cartPage: async ({ page }, use) => {
+    await use(new (CartPage)(page));
   },
   
 });
@@ -49,5 +57,4 @@ test.afterEach(async ({ page }, testInfo) => {
   }
 });
 
-     
 export { expect };

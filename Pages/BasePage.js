@@ -27,6 +27,18 @@ export class BasePage {
         await locator.waitFor({ state: "visible" });
         return (await locator.innerText()).trim();
     }
+
+    async getAllTexts(locator) {
+        return locator.allTextContents();
+    }
+
+    async count(locator) {
+        return locator.count();
+    }
+
+    async isVisible(locator) {
+        return locator.isVisible();
+    }
 }
 
 // class BasePage {
